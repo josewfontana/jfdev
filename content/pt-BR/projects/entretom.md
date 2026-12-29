@@ -30,6 +30,7 @@ decisions:
     text: Quando a conversa passa para um humano, um job em segundo plano escreve um resumo curto, a intenção e uma sugestão de resposta.
 stackTitle: Fila, ferramentas e passagem para humano.
 note: Estudo de caso descritivo. Não apresenta métricas de negócio, clientes ou repositório privado.
+cover: /images/projects/entretom/cover.png
 imageSlot: /images/projects/entretom/cover.png
 ---
 
