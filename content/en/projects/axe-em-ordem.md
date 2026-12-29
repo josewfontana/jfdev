@@ -31,6 +31,8 @@ decisions:
 stackTitle: How the product is engineered.
 note: Descriptive case study. It does not present business metrics, clients or a private repository.
 imageSlot: /images/projects/axe-em-ordem/cover.png
+cover: /images/projects/axe-em-ordem/cover.png
+coverAlt: "Axé em Ordem home screen with calendar, upcoming ceremonies and house announcements"
 ---
 
 The frontend uses Vue 3 and TypeScript. The backend uses Laravel and PostgreSQL. The design system generates CSS and TypeScript from the tokens, and the component catalog documents what already exists for people and for AI tools.

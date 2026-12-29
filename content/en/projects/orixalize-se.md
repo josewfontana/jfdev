@@ -28,6 +28,8 @@ decisions:
 stackTitle: Static in front, WordPress behind.
 note: Descriptive case study. It does not present business metrics, clients or a private repository.
 imageSlot: /images/projects/orixalize-se/cover.png
+cover: /images/projects/orixalize-se/cover.png
+coverAlt: "Orixalize-se homepage with access to the store and cowrie shell reading bookings"
 ---
 
 Nuxt 4 delivers the static frontend. WordPress and WooCommerce remain the source of products, cart, schedules and editable copy.

@@ -31,6 +31,8 @@ decisions:
 stackTitle: Engenharia do produto.
 note: Estudo de caso descritivo. Não apresenta métricas de negócio, clientes ou repositório privado.
 imageSlot: /images/projects/axe-em-ordem/cover.png
+cover: /images/projects/axe-em-ordem/cover.png
+coverAlt: "Tela inicial do Axé em Ordem com agenda, próximas giras e avisos da casa"
 ---
 
 O frontend usa Vue 3 e TypeScript. O backend usa Laravel e PostgreSQL. O design system gera CSS e TypeScript a partir dos tokens, e o catálogo de componentes documenta o que já existe para pessoas e para ferramentas de IA.

@@ -28,6 +28,8 @@ decisions:
 stackTitle: Estático na frente, WordPress atrás.
 note: Estudo de caso descritivo. Não apresenta métricas de negócio, clientes ou repositório privado.
 imageSlot: /images/projects/orixalize-se/cover.png
+cover: /images/projects/orixalize-se/cover.png
+coverAlt: "Página inicial da Orixalize-se com acesso à loja e ao agendamento de jogo de búzios"
 ---
 
 O Nuxt 4 entrega o frontend estático. WordPress e WooCommerce seguem como origem de produtos, carrinho, agenda e textos editáveis.

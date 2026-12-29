@@ -66,7 +66,7 @@ const cards = computed<readonly CardItem[]>(() => [
     text: t('projects.list.experienceText'),
     stack: [t('projects.list.experienceStack')],
     linkLabel: t('projects.list.experienceLink'),
-    cover: '',
+    cover: '/images/projects/experience/cover.png',
     coverAlt: '',
     imageSlot: '/images/projects/experience/cover.png',
   },

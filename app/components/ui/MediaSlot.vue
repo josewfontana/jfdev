@@ -26,7 +26,8 @@ const hasMedia = computed(() => mediaSrc.value.length > 0)
       :alt="alt"
       width="1152"
       height="864"
-      class="size-full object-cover object-[center_20%]"
+      class="size-full object-cover"
+      :class="kind === 'photo' ? 'object-[center_20%]' : 'object-center'"
       loading="lazy"
     />
     <div
