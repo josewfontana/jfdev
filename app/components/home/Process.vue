@@ -12,7 +12,7 @@ const STEPS: readonly Step[] = [
 ]
 
 /** Technology names: identical in every language, so they are data, not translations. */
-const STACK = ['Vue / Nuxt', 'TypeScript', 'Web Apps', 'PHP / Laravel', 'API Integrations', 'Mobile'] as const
+const STACK = ['Vue / Nuxt', 'TypeScript', 'Laravel', 'PostgreSQL', 'Python', 'AI / LLMs'] as const
 </script>
 
 <template>

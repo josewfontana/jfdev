@@ -1,3 +1,60 @@
+<script setup lang="ts">
+const { t, locale } = useI18n()
+const collection = useLocaleCollection('projects')
+
+const { data: projects } = await useAsyncData(
+  () => `home-projects-${locale.value}`,
+  () => queryCollection(collection.value)
+    .where('draft', '=', false)
+    .order('date', 'DESC')
+    .select('path', 'title', 'description', 'tag', 'stack', 'cover', 'coverAlt', 'imageSlot')
+    .all(),
+  { watch: [locale] },
+)
+
+type HomeCard = {
+  readonly key: string
+  readonly to: string
+  readonly tag: string
+  readonly title: string
+  readonly text: string
+  readonly stack: readonly string[]
+  readonly linkLabel: string
+  readonly cover: string
+  readonly coverAlt: string
+  readonly imageSlot: string
+}
+
+// Experience closes the grid so the home section stays two balanced rows
+// while JFDev Video Studio is hidden.
+const cards = computed<readonly HomeCard[]>(() => [
+  ...(projects.value ?? []).map(project => ({
+    key: project.path,
+    to: project.path.replace(/^\/en(?=\/)/, ''),
+    tag: project.tag,
+    title: project.title,
+    text: project.description,
+    stack: project.stack,
+    linkLabel: t('projects.list.caseLink'),
+    cover: project.cover ?? '',
+    coverAlt: project.coverAlt ?? '',
+    imageSlot: project.imageSlot,
+  })),
+  {
+    key: 'experience',
+    to: '/engineering#experience',
+    tag: t('projects.list.experienceTag'),
+    title: t('projects.list.experienceTitle'),
+    text: t('projects.list.experienceText'),
+    stack: [t('projects.list.experienceStack')],
+    linkLabel: t('projects.list.experienceLink'),
+    cover: '/images/projects/experience/cover.png',
+    coverAlt: t('projects.list.experienceCoverAlt'),
+    imageSlot: '/images/projects/experience/cover.png',
+  },
+])
+</script>
+
 <template>
   <section
     id="projects"
@@ -10,37 +67,31 @@
         :title-end="$t('home.projects.titleEnd')"
         :lead="$t('home.projects.lead')"
       />
-      <div class="grid overflow-hidden rounded-card border border-border-default bg-surface-elevated md:grid-cols-2">
-        <!-- Authorized monogram version: "Reversa / teal" (ivory on Muted Teal). -->
-        <div class="relative grid min-h-72 place-items-center bg-brand-teal md:min-h-112">
-          <div
-            class="bg-grid absolute inset-0"
-            aria-hidden="true"
+      <ul class="grid gap-3.5 md:grid-cols-2">
+        <li
+          v-for="card in cards"
+          :key="card.key"
+          class="grid"
+        >
+          <ProjectsCard
+            :to="card.to"
+            :tag="card.tag"
+            :title="card.title"
+            :text="card.text"
+            :stack="card.stack"
+            :link-label="card.linkLabel"
+            :cover="card.cover"
+            :cover-alt="card.coverAlt"
+            :image-slot="card.imageSlot"
           />
-          <BrandMonogram
-            color="ivory"
-            class="relative w-1/2 max-w-76"
-          />
-        </div>
-        <div class="flex flex-col justify-center p-8 md:p-16">
-          <p class="text-eyebrow font-bold text-primary uppercase">
-            {{ $t('home.projects.tag') }}
-          </p>
-          <h3 class="my-5 text-section">
-            <span class="block">{{ $t('home.projects.cardTitleStart') }}</span>
-            <span class="block">{{ $t('home.projects.cardTitleEnd') }}</span>
-          </h3>
-          <p class="leading-relaxed text-text-muted">
-            {{ $t('home.projects.cardText') }}
-          </p>
-          <UiArrowLink
-            to="/projects"
-            class="mt-7 self-start"
-          >
-            {{ $t('home.projects.link') }}
-          </UiArrowLink>
-        </div>
-      </div>
+        </li>
+      </ul>
+      <UiArrowLink
+        to="/projects"
+        class="mt-8"
+      >
+        {{ $t('home.projects.link') }}
+      </UiArrowLink>
     </LayoutContainer>
   </section>
 </template>

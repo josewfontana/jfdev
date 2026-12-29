@@ -27,7 +27,7 @@ const emailHref = computed(() => mailtoUrl(t('home.contact.emailSubject')))
       </div>
 
       <div class="md:col-span-6">
-        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div class="theme-light max-w-xl rounded-card bg-background p-5 text-foreground [--focus-ring:var(--color-brand-terracotta)] sm:p-6">
           <UiButton
             :to="genericWhatsapp"
             variant="charcoal"
@@ -35,15 +35,14 @@ const emailHref = computed(() => mailtoUrl(t('home.contact.emailSubject')))
           >
             {{ $t('home.contact.whatsapp') }}
           </UiButton>
-          <UiButton
-            :to="emailHref"
-            variant="ivory"
-          >
-            {{ $t('home.contact.email') }}
-          </UiButton>
-        </div>
-
-        <div class="theme-light mt-5 max-w-xl rounded-card bg-background p-5 text-foreground [--focus-ring:var(--color-brand-terracotta)] sm:p-6">
+          <p class="mt-3 mb-5">
+            <a
+              :href="emailHref"
+              class="text-sm font-semibold text-primary underline underline-offset-4"
+            >
+              {{ $t('home.contact.email') }} {{ CONTACT.email }}
+            </a>
+          </p>
           <label
             for="contact-topic"
             class="mb-2.5 block text-sm font-bold"
@@ -72,7 +71,7 @@ const emailHref = computed(() => mailtoUrl(t('home.contact.emailSubject')))
             new-tab
             class="mt-3.5"
           >
-            {{ $t('home.contact.briefCta') }}
+            {{ $t('home.contact.whatsapp') }}
           </UiButton>
           <p class="mt-3 text-xs leading-normal text-text-muted">
             {{ $t('home.contact.briefNote') }}

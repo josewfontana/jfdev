@@ -16,6 +16,8 @@ const projectSchema = z.object({
   repo: z.url().optional(),
   url: z.url().optional(),
   featured: z.boolean().default(false),
+  /** Hidden from listings, the case page, and prerender until the owner re-enables it. */
+  draft: z.boolean().default(false),
   cover: z.string().optional(),
   coverAlt: z.string().optional(),
   // Card (projects list)
@@ -31,13 +33,15 @@ const projectSchema = z.object({
   contextLead: z.string(),
   challenge: z.string(),
   approach: z.string(),
-  capabilities: z.array(z.object({
+  decisions: z.array(z.object({
     label: z.string(),
     title: z.string(),
     text: z.string(),
-  })).default([]),
+  })).min(2).max(4),
   stackTitle: z.string(),
   note: z.string().optional(),
+  /** Expected public path for the card/cover image, shown in the empty slot. */
+  imageSlot: z.string(),
 })
 
 /**

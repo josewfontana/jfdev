@@ -27,7 +27,7 @@ paths:
   - blog: `title`, `description`, `date` (ISO), `tags: string[]`, `draft?: boolean`,
     `cover?: string`, `coverAlt?: string`
   - projects: `title`, `description`, `date`, `stack: string[]`, `repo?: url`, `url?: url`,
-    `featured?: boolean`, `cover?`, `coverAlt?`
+    `featured?: boolean`, `draft?: boolean`, `cover?`, `coverAlt?`, `decisions` (2–4), `imageSlot`
 - `draft: true` não aparece em produção (filtrar na query) e não é prerenderizado.
 - Queries: `queryCollection(name).path(path).first()`, listagens com `.order('date', 'DESC')`
   e `.select(...)` só dos campos usados. Sempre dentro de `useAsyncData` com key estável.

@@ -22,6 +22,7 @@ const MOBILE_ITEMS: readonly NavItem[] = [
 const DESKTOP_QUERY = '(min-width: 64rem)'
 
 const route = useRoute()
+const { href: primaryHref } = usePrimaryContact()
 const scrolled = useScrolled()
 const menuOpen = ref(false)
 const header = useTemplateRef<HTMLElement>('header')
@@ -104,8 +105,9 @@ onMounted(() => {
         <LayoutLocaleSwitcher />
         <LayoutThemeToggle />
         <UiButton
-          to="/#contact"
+          :to="primaryHref"
           variant="teal"
+          new-tab
           class="min-h-10 py-2 text-xs max-sm:hidden"
         >
           {{ $t('nav.cta') }}
@@ -164,6 +166,15 @@ onMounted(() => {
               </NuxtLinkLocale>
             </li>
           </ul>
+          <UiButton
+            :to="primaryHref"
+            variant="teal"
+            new-tab
+            class="mt-5 w-full"
+            @click="closeMenu(false)"
+          >
+            {{ $t('nav.cta') }}
+          </UiButton>
         </LayoutContainer>
       </nav>
     </Transition>

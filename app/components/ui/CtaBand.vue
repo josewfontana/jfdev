@@ -3,11 +3,15 @@
  * Terracotta closing band. Manual: terracotta is an accent, not a reading color — so only the
  * large title (white, 3.65:1 ≥ 3:1 for large text) sits on it; the action is an ivory button.
  */
-const { title, action, to = '/#contact' } = defineProps<{
+const { title, action, to } = defineProps<{
   title: string
   action: string
   to?: string
 }>()
+
+const { href } = usePrimaryContact()
+const destination = computed(() => to ?? href.value)
+const isExternal = computed(() => /^(?:https?:|mailto:|tel:)/.test(destination.value))
 </script>
 
 <template>
@@ -17,8 +21,9 @@ const { title, action, to = '/#contact' } = defineProps<{
         {{ title }}
       </h2>
       <UiButton
-        :to="to"
+        :to="destination"
         variant="ivory"
+        :new-tab="isExternal"
         class="shrink-0 self-start md:self-auto"
       >
         {{ action }}

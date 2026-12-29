@@ -9,7 +9,7 @@ const { data: project } = await useAsyncData(
   { watch: [locale] },
 )
 
-if (!project.value) {
+if (!project.value || project.value.draft) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
@@ -20,6 +20,8 @@ useSeoMeta({
   ogDescription: () => project.value?.description,
   ogType: 'article',
 })
+
+const decisions = computed(() => project.value?.decisions ?? [])
 </script>
 
 <template>
@@ -70,10 +72,12 @@ useSeoMeta({
         </UiButton>
       </template>
       <template #visual>
-        <span
-          class="relative font-heading text-[clamp(2.875rem,7vw,6rem)] font-semibold tracking-[-0.07em] text-white"
-          aria-hidden="true"
-        >{{ project.symbol }}</span>
+        <UiMediaSlot
+          :src="project.cover ?? ''"
+          :alt="project.coverAlt || project.title"
+          :slot-path="project.imageSlot"
+          class="relative z-10 mx-6 aspect-video w-[calc(100%-3rem)]"
+        />
       </template>
     </PageSubhero>
 
@@ -109,9 +113,10 @@ useSeoMeta({
     </section>
 
     <PageFeatureGrid
-      v-if="project.capabilities.length"
-      :kicker="$t('projects.case.capabilitiesKicker')"
-      :features="project.capabilities"
+      v-if="decisions.length"
+      :kicker="$t('projects.case.decisionsKicker')"
+      :title-start="$t('projects.case.decisionsTitle')"
+      :features="decisions"
     />
 
     <section class="bg-background py-section">
