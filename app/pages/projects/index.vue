@@ -23,7 +23,7 @@ const { data: projects } = await useAsyncData(
   () => `projects-${locale.value}`,
   () => queryCollection(collection.value)
     .order('date', 'DESC')
-    .select('path', 'title', 'description', 'category', 'tag', 'symbol', 'tone', 'stack')
+    .select('path', 'title', 'description', 'category', 'tag', 'stack', 'cover', 'coverAlt', 'imageSlot')
     .all(),
   { watch: [locale] },
 )
@@ -35,10 +35,11 @@ type CardItem = {
   readonly tag: string
   readonly title: string
   readonly text: string
-  readonly footnote: string
+  readonly stack: readonly string[]
   readonly linkLabel: string
-  readonly symbol: string
-  readonly tone: ProjectTone
+  readonly cover: string
+  readonly coverAlt: string
+  readonly imageSlot: string
 }
 
 const cards = computed<readonly CardItem[]>(() => [
@@ -50,10 +51,11 @@ const cards = computed<readonly CardItem[]>(() => [
     tag: project.tag,
     title: project.title,
     text: project.description,
-    footnote: project.stack.slice(0, 3).join(' · '),
+    stack: project.stack,
     linkLabel: t('projects.list.caseLink'),
-    symbol: project.symbol,
-    tone: project.tone,
+    cover: project.cover ?? '',
+    coverAlt: project.coverAlt ?? '',
+    imageSlot: project.imageSlot,
   })),
   {
     key: 'experience',
@@ -62,10 +64,11 @@ const cards = computed<readonly CardItem[]>(() => [
     tag: t('projects.list.experienceTag'),
     title: t('projects.list.experienceTitle'),
     text: t('projects.list.experienceText'),
-    footnote: t('projects.list.experienceStack'),
+    stack: [t('projects.list.experienceStack')],
     linkLabel: t('projects.list.experienceLink'),
-    symbol: 'WEB.',
-    tone: 'charcoal',
+    cover: '',
+    coverAlt: '',
+    imageSlot: '/images/projects/experience/cover.png',
   },
 ])
 
@@ -145,10 +148,11 @@ const visibleCards = computed(() =>
               :tag="card.tag"
               :title="card.title"
               :text="card.text"
-              :footnote="card.footnote"
+              :stack="card.stack"
               :link-label="card.linkLabel"
-              :symbol="card.symbol"
-              :tone="card.tone"
+              :cover="card.cover"
+              :cover-alt="card.coverAlt"
+              :image-slot="card.imageSlot"
             />
           </li>
         </ul>

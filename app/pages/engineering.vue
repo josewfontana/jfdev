@@ -37,7 +37,7 @@ const skills = computed(() => SKILLS.map(skill => ({
 })))
 
 const cvRequestHref = computed(() => mailtoUrl(t('engineering.cv.requestSubject')))
-const contactHref = `mailto:${CONTACT.email}`
+const { href: contactHref } = usePrimaryContact()
 </script>
 
 <template>
@@ -71,25 +71,40 @@ const contactHref = `mailto:${CONTACT.email}`
       class="bg-background pt-section"
     >
       <LayoutContainer>
-        <PageSplitSection
-          :kicker="$t('engineering.about.kicker')"
-          :title="$t('engineering.about.title')"
-        >
-          <p class="text-lg leading-relaxed text-text-muted">
-            {{ $t('engineering.about.text') }}
-          </p>
-          <div class="mt-8 flex flex-wrap gap-6">
-            <UiArrowLink
-              :to="CONTACT.linkedinUrl"
-              new-tab
-            >
-              {{ $t('engineering.about.linkedin') }}
-            </UiArrowLink>
-            <UiArrowLink :to="contactHref">
-              {{ $t('engineering.about.contact') }}
-            </UiArrowLink>
+        <div class="grid gap-8 md:grid-cols-12 md:gap-12">
+          <div class="flex overflow-hidden rounded-card md:col-span-4">
+            <UiMediaSlot
+              :src="FOUNDER_PHOTO.src"
+              :alt="$t('engineering.about.photoAlt')"
+              :slot-path="FOUNDER_PHOTO.slotPath"
+              kind="photo"
+              class="h-full min-h-80 w-full"
+            />
           </div>
-        </PageSplitSection>
+          <div class="md:col-span-8">
+            <UiKicker>{{ $t('engineering.about.kicker') }}</UiKicker>
+            <h2 class="text-section text-balance">
+              {{ $t('engineering.about.title') }}
+            </h2>
+            <p class="mt-6 text-lg leading-relaxed text-text-muted">
+              {{ $t('engineering.about.text') }}
+            </p>
+            <div class="mt-8 flex flex-wrap gap-6">
+              <UiArrowLink
+                :to="CONTACT.linkedinUrl"
+                new-tab
+              >
+                {{ $t('engineering.about.linkedin') }}
+              </UiArrowLink>
+              <UiArrowLink
+                :to="contactHref"
+                new-tab
+              >
+                {{ $t('engineering.about.contact') }}
+              </UiArrowLink>
+            </div>
+          </div>
+        </div>
       </LayoutContainer>
     </section>
 

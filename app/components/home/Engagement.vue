@@ -5,15 +5,14 @@ type Engagement = {
   readonly label: MessageKey
   readonly title: MessageKey
   readonly text: MessageKey
-  readonly link: MessageKey
   readonly topic: ContactTopic
   readonly highlight: boolean
 }
 
 const ENGAGEMENTS: readonly Engagement[] = [
-  { label: 'home.engagement.projectLabel', title: 'home.engagement.projectTitle', text: 'home.engagement.projectText', link: 'home.engagement.projectLink', topic: 'project', highlight: false },
-  { label: 'home.engagement.partnerLabel', title: 'home.engagement.partnerTitle', text: 'home.engagement.partnerText', link: 'home.engagement.partnerLink', topic: 'evolution', highlight: true },
-  { label: 'home.engagement.consultingLabel', title: 'home.engagement.consultingTitle', text: 'home.engagement.consultingText', link: 'home.engagement.consultingLink', topic: 'consulting', highlight: false },
+  { label: 'home.engagement.projectLabel', title: 'home.engagement.projectTitle', text: 'home.engagement.projectText', topic: 'project', highlight: false },
+  { label: 'home.engagement.partnerLabel', title: 'home.engagement.partnerTitle', text: 'home.engagement.partnerText', topic: 'evolution', highlight: true },
+  { label: 'home.engagement.consultingLabel', title: 'home.engagement.consultingTitle', text: 'home.engagement.consultingText', topic: 'consulting', highlight: false },
 ]
 
 /** Highlight card: teal with white text (4.52:1); others follow the dark scope tokens. */
@@ -22,6 +21,7 @@ const TONES = {
   highlight: { card: 'border-brand-teal bg-brand-teal text-white', label: 'text-white', text: 'text-white', link: 'text-white' },
 } as const satisfies Record<'default' | 'highlight', { card: string, label: string, text: string, link: string }>
 
+const { t } = useI18n()
 const { topic } = useContactTopic()
 </script>
 
@@ -59,18 +59,21 @@ const { topic } = useContactTopic()
           >
             {{ $t(item.text) }}
           </p>
-          <NuxtLinkLocale
-            to="/#contact"
+          <a
+            :href="whatsappUrl(t('home.contact.messageTopic', { topic: t(CONTACT_TOPIC_LABELS[item.topic]) }))"
+            target="_blank"
+            rel="noopener"
             class="mt-6 inline-flex items-center gap-2 border-b border-current pb-1.5 text-sm font-semibold transition-opacity hover:opacity-80"
             :class="TONES[item.highlight ? 'highlight' : 'default'].link"
             @click="topic = item.topic"
           >
-            {{ $t(item.link) }}
+            {{ $t('home.contact.whatsapp') }}
+            <span class="sr-only">{{ $t('common.opensInNewTab') }}</span>
             <ArrowUpRightIcon
               :size="16"
               aria-hidden="true"
             />
-          </NuxtLinkLocale>
+          </a>
         </li>
       </ul>
     </LayoutContainer>

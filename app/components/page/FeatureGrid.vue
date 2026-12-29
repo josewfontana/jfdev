@@ -26,7 +26,10 @@ const { kicker, titleStart, lead, features } = defineProps<{
       <UiKicker v-else>
         {{ kicker }}
       </UiKicker>
-      <ul class="grid gap-3.5 md:grid-cols-3">
+      <ul
+        class="grid gap-3.5"
+        :class="features.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'"
+      >
         <li
           v-for="feature in features"
           :key="feature.label"

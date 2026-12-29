@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "JFDEV",
-    "title": "JFDEV — Software engineering & digital solutions",
+    "title": "JFDEV — Web systems in Vue, Nuxt, and Laravel",
     "brandTagline": "Engineering in motion",
     "footerTagline": "Engineering, identity and digital solutions."
   },
@@ -10,6 +10,11 @@
     "opensInNewTab": "(opens in a new tab)",
     "backToTop": "Back to top",
     "copyright": "© {year} JFDEV"
+  },
+  "media": {
+    "imageSlotLabel": "Project image slot",
+    "photoSlotLabel": "Photo slot",
+    "slotHint": "Replace this slot with the file in public, at the path below."
   },
   "nav": {
     "label": "Main navigation",
@@ -20,7 +25,7 @@
     "engineering": "Engineering",
     "contact": "Contact",
     "privacy": "Privacy policy",
-    "cta": "Start a project",
+    "cta": "Chat on WhatsApp",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "homeLink": "JFDEV, home page"
@@ -41,17 +46,17 @@
       "overlineRight": "Curitiba · Brazil / Worldwide",
       "titleStart": "Ambitious ideas.",
       "titleHighlight": "Engineering that delivers.",
-      "lead": "We turn business challenges into digital products and experiences, combining strategy, engineering excellence and long-term thinking.",
-      "cta": "Let's talk about your project",
+      "lead": "JFDEV builds web systems in Vue, Nuxt, and Laravel, with integrated AI, for small and mid-size businesses.",
+      "cta": "Chat on WhatsApp",
       "metricsLabel": "JFDEV in numbers",
       "experienceValue": "13+",
       "experienceLabel": "Years of experience",
-      "solutionsValue": "Web / App",
-      "solutionsLabel": "Tailored solutions",
-      "globalValue": "BR",
-      "globalLabel": "Global perspective",
+      "solutionsValue": "Vue / Laravel",
+      "solutionsLabel": "Web systems with AI",
+      "globalValue": "BR · US · UK · FR",
+      "globalLabel": "Teams in",
       "proofLabel": "Independent software studio / Brazil",
-      "proofValue": "Technical execution with a product mindset, from the first conversation to the solution's evolution."
+      "proofValue": "Web systems and applied AI, from the first conversation through the life of the product."
     },
     "editorial": {
       "label": "JFDEV commitment",
@@ -62,16 +67,16 @@
       "kicker": "01 / What we do",
       "titleStart": "The challenge is yours.",
       "titleEnd": "The engineering is ours.",
-      "lead": "From planning to delivery, we build software designed to solve real problems.",
+      "lead": "Web systems in Vue, Nuxt, and Laravel, with integrated AI, for small and mid-size businesses.",
       "webLabel": "01 / Web",
-      "webTitle": "Websites & digital experiences",
-      "webText": "Digital presence with performance, accessibility and identity.",
+      "webTitle": "Vue and Nuxt systems",
+      "webText": "Web applications with TypeScript, performance, accessibility, and identity.",
       "productsLabel": "02 / Products",
-      "productsTitle": "Custom systems",
-      "productsText": "Platforms and tools built to help your business grow.",
+      "productsTitle": "Laravel systems",
+      "productsText": "Laravel platforms and tools for the day-to-day work of small and mid-size businesses.",
       "connectionsLabel": "03 / Connections",
-      "connectionsTitle": "Integrations & automation",
-      "connectionsText": "APIs, workflows and services connected securely and efficiently.",
+      "connectionsTitle": "Integrations and AI",
+      "connectionsText": "APIs, payments, WhatsApp, and AI assistants connected to the business workflow.",
       "strategyLabel": "04 / Strategy",
       "strategyTitle": "Software consulting",
       "strategyText": "Technical vision to guide architecture and product evolution."
@@ -96,11 +101,14 @@
     },
     "about": {
       "kicker": "03 / Who's behind it",
-      "titleStart": "An independent brand.",
-      "titleEnd": "Real experience.",
-      "text": "JFDEV combines the agility of an independent studio with the maturity of a career dedicated to software engineering. We work with clarity, responsibility and attention to detail.",
+      "titleStart": "José Fontana.",
+      "titleEnd": "Who runs JFDEV.",
+      "text": "José Fontana is a senior frontend and product engineer with 13+ years of experience. He works with international remote teams in the United States, the United Kingdom, and France, and runs JFDEV from Curitiba.",
+      "companies": "Companies on that path include Opeaz and LeafLink.",
       "note": "JFDEV / Founder-led software studio",
       "link": "See the engineering background",
+      "linkedin": "José Fontana on LinkedIn",
+      "photoAlt": "Photo of José Fontana",
       "metricValue": "13+",
       "metricText": "Years building digital solutions, products and web experiences."
     },
@@ -142,12 +150,8 @@
       "kicker": "06 / Applied experience",
       "titleStart": "More than technology.",
       "titleEnd": "Products with purpose.",
-      "lead": "Case studies with real context, decisions and lessons learned.",
-      "tag": "JFDEV / Products and engineering",
-      "cardTitleStart": "Real projects.",
-      "cardTitleEnd": "Decisions that matter.",
-      "cardText": "Own products and authorized case studies, showing challenges, solutions and lessons learned.",
-      "link": "Explore projects and case studies"
+      "lead": "In-house products, with the problem, what was built, and the engineering decisions.",
+      "link": "See all projects"
     },
     "faq": {
       "kicker": "Frequently asked questions",
@@ -165,9 +169,9 @@
     "contact": {
       "kicker": "07 / Let's build something",
       "title": "Your next idea deserves a great start.",
-      "text": "Tell us what you need to build. We'll find the best path to turn your idea into a real solution.",
+      "text": "Tell us the system you need to build. The conversation starts on WhatsApp.",
       "whatsapp": "Chat on WhatsApp",
-      "email": "Send an email",
+      "email": "Or send an email",
       "emailSubject": "JFDEV project",
       "briefLabel": "Which challenge would you like to discuss first?",
       "briefPlaceholder": "Choose a topic",
@@ -184,10 +188,10 @@
   "projects": {
     "hero": {
       "overlineLeft": "JFDEV / Selected work",
-      "overlineRight": "Engineering · Products · Open source",
+      "overlineRight": "Engineering · Products",
       "titleStart": "Real products.",
       "titleHighlight": "Decisions that matter.",
-      "lead": "A selection of our own products and engineering experience — with context, decisions and lessons learned.",
+      "lead": "JFDEV's own products, with the problem, what was built, and the engineering decisions.",
       "explore": "Explore projects",
       "profile": "See engineering profile"
     },
@@ -215,16 +219,17 @@
       "back": "Back to projects",
       "challenge": "The challenge",
       "approach": "The approach",
-      "capabilitiesKicker": "02 / Product capabilities",
+      "decisionsKicker": "02 / Engineering decisions",
+      "decisionsTitle": "What was decided while building it.",
       "stackKicker": "03 / Stack & engineering",
       "contextKicker": "01 / Context",
       "stackLabel": "Project technologies",
       "ctaTitle": "Got a project that also needs to get off the ground?",
-      "ctaAction": "Talk to JFDEV"
+      "ctaAction": "Chat on WhatsApp"
     },
     "cta": {
       "title": "Your business could be our next project.",
-      "action": "Start a conversation"
+      "action": "Chat on WhatsApp"
     }
   },
   "engineering": {
@@ -233,31 +238,32 @@
       "overlineRight": "Curitiba, Brazil · Remote",
       "titleStart": "The engineer",
       "titleHighlight": "behind the studio.",
-      "lead": "13+ years of experience in software development, web platforms, digital products and mobile applications.",
+      "lead": "José Fontana, senior frontend and product engineer, with 13+ years and remote work with teams in the United States, the United Kingdom, and France.",
       "trajectory": "My background",
       "projects": "Explore projects"
     },
     "about": {
       "kicker": "01 / About",
       "title": "Engineering with a product mindset.",
-      "text": "I'm a Senior Software Engineer experienced in building and evolving applications, working mainly on frontend, integrations, architecture and developer experience. JFDEV turns that background into a software studio focused on quality, clarity and sustainable solutions.",
+      "text": "I'm José Fontana, a senior frontend and product engineer. I build and evolve web systems, with a strong base in Vue, Nuxt, and TypeScript, and also in Laravel, Node.js, and applied AI. JFDEV brings that background to small and mid-size businesses.",
       "linkedin": "LinkedIn",
-      "contact": "Contact"
+      "contact": "Chat on WhatsApp",
+      "photoAlt": "Photo of José Fontana"
     },
     "experience": {
       "kicker": "02 / Professional experience",
       "title": "A career built on real products.",
       "lead": "A selection of organizations and professional contexts, without exposing confidential projects.",
       "currentLabel": "Current role",
-      "currentRole": "Senior Software Engineer",
-      "currentText": "Software and digital product development. Public details and results will be validated for the final version of the résumé.",
+      "currentRole": "Software Engineer",
+      "currentText": "Remote role with the company based in France, since June 2025.",
       "previousLabel": "Previous experience",
-      "previousRole": "Software Engineering / Web & Mobile",
-      "previousText": "Contributions to web products and mobile application initiatives, including banking and marketplace contexts.",
+      "previousRole": "Software Engineer",
+      "previousText": "Remote role with the company based in New York, from June 2023 to February 2025.",
       "otherLabel": "Background",
       "otherTitle": "Other experience",
       "otherRole": "Engineering and development",
-      "otherText": "Roles at organizations such as Avenue Code, BRQ Digital Solutions, Navita and Foursys."
+      "otherText": "Roles at Avenue Code, BRQ Digital Solutions, Navita, Foursys, Telefónica, IESDE, Sisand, and Gazeta do Povo."
     },
     "skills": {
       "kicker": "03 / Specializations",
@@ -286,7 +292,7 @@
     },
     "cta": {
       "title": "Need technical experience for your next challenge?",
-      "action": "Talk about a project"
+      "action": "Chat on WhatsApp"
     }
   },
   "privacy": {
@@ -390,15 +396,15 @@
   },
   "seo": {
     "home": {
-      "description": "JFDEV — software engineering and digital solutions: websites, custom systems, integrations and consulting for businesses that want to evolve."
+      "description": "JFDEV builds web systems in Vue, Nuxt, and Laravel, with integrated AI, for small and mid-size businesses."
     },
     "projects": {
       "title": "Projects",
-      "description": "JFDEV's own products, case studies and engineering experience, with context, decisions and lessons learned."
+      "description": "JFDEV's own products, with the problem, what was built, and the engineering decisions behind each system."
     },
     "engineering": {
       "title": "Engineering",
-      "description": "Engineering profile of José Fontana, the Senior Software Engineer behind JFDEV: background, specializations and résumé."
+      "description": "Profile of José Fontana, the senior frontend and product engineer behind JFDEV: background, specializations, and résumé."
     },
     "privacy": {
       "title": "Privacy policy",

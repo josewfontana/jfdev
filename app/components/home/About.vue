@@ -6,7 +6,16 @@
     <LayoutContainer>
       <UiKicker>{{ $t('home.about.kicker') }}</UiKicker>
       <div class="grid gap-3.5 md:grid-cols-12">
-        <div class="flex min-h-80 flex-col justify-between gap-10 rounded-card bg-surface p-8 md:col-span-7 md:min-h-120 md:p-14">
+        <div class="flex overflow-hidden rounded-card bg-surface md:col-span-4">
+          <UiMediaSlot
+            :src="FOUNDER_PHOTO.src"
+            :alt="$t('home.about.photoAlt')"
+            :slot-path="FOUNDER_PHOTO.slotPath"
+            kind="photo"
+            class="h-full min-h-80 w-full"
+          />
+        </div>
+        <div class="flex min-h-80 flex-col justify-between gap-10 rounded-card bg-surface p-8 md:col-span-8 md:min-h-120 md:p-14">
           <div>
             <h2 class="text-section text-balance">
               <span class="block">{{ $t('home.about.titleStart') }}</span>
@@ -15,25 +24,26 @@
             <p class="mt-6 max-w-xl leading-relaxed text-text-muted">
               {{ $t('home.about.text') }}
             </p>
+            <p class="mt-4 max-w-xl leading-relaxed text-text-muted">
+              {{ $t('home.about.companies') }}
+            </p>
           </div>
           <div class="flex flex-col items-start gap-6">
             <p class="text-xs tracking-[0.18em] text-text-muted uppercase">
               {{ $t('home.about.note') }}
             </p>
-            <UiArrowLink to="/engineering">
-              {{ $t('home.about.link') }}
-            </UiArrowLink>
+            <div class="flex flex-wrap gap-6">
+              <UiArrowLink
+                :to="CONTACT.linkedinUrl"
+                new-tab
+              >
+                {{ $t('home.about.linkedin') }}
+              </UiArrowLink>
+              <UiArrowLink to="/engineering">
+                {{ $t('home.about.link') }}
+              </UiArrowLink>
+            </div>
           </div>
-        </div>
-
-        <!-- Terracotta accent card: only large text on it (manual: not a reading color). -->
-        <div class="flex min-h-80 flex-col justify-between gap-8 rounded-card bg-brand-terracotta p-8 text-white md:col-span-5 md:min-h-120 md:p-14">
-          <p class="font-heading text-[clamp(6rem,13vw,12rem)] leading-[0.9] font-semibold tracking-[-0.1em]">
-            {{ $t('home.about.metricValue') }}
-          </p>
-          <p class="max-w-72 text-xl leading-snug font-bold">
-            {{ $t('home.about.metricText') }}
-          </p>
         </div>
       </div>
     </LayoutContainer>

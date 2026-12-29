@@ -9,6 +9,8 @@ const METRICS: readonly Metric[] = [
   { value: 'home.hero.solutionsValue', label: 'home.hero.solutionsLabel' },
   { value: 'home.hero.globalValue', label: 'home.hero.globalLabel' },
 ]
+
+const { href: primaryHref } = usePrimaryContact()
 </script>
 
 <template>
@@ -30,8 +32,9 @@ const METRICS: readonly Metric[] = [
             {{ $t('home.hero.lead') }}
           </p>
           <UiButton
-            to="/#contact"
+            :to="primaryHref"
             variant="ivory"
+            new-tab
             class="self-start"
           >
             {{ $t('home.hero.cta') }}
@@ -73,7 +76,7 @@ const METRICS: readonly Metric[] = [
           <dt class="text-[0.625rem] font-bold tracking-[0.14em] text-text-muted uppercase sm:text-eyebrow">
             {{ $t(metric.label) }}
           </dt>
-          <dd class="font-heading text-2xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+          <dd class="font-heading text-xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
             {{ $t(metric.value) }}
           </dd>
         </div>
