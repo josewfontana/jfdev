@@ -249,7 +249,8 @@
       "text": "Sou José Fontana, engenheiro sênior de frontend e produto. Construo e evoluo sistemas web, com base forte em Vue, Nuxt e TypeScript, e também em Laravel, Node.js e IA aplicada. A JFDEV leva essa trajetória para pequenas e médias empresas.",
       "linkedin": "LinkedIn",
       "contact": "Conversar pelo WhatsApp",
-      "photoAlt": "Foto de José Fontana"
+      "photoAlt": "Foto de José Fontana",
+      "github": "GitHub"
     },
     "experience": {
       "kicker": "02 / Experiência profissional",
@@ -283,12 +284,14 @@
     "cv": {
       "kicker": "04 / Currículo & LinkedIn",
       "title": "Currículo profissional",
-      "text": "Os currículos em português e inglês ficarão disponíveis aqui. Enquanto isso, veja o perfil no LinkedIn ou peça o CV por e-mail.",
+      "text": "Os currículos em português e inglês ficarão disponíveis aqui. Enquanto isso, veja os perfis no LinkedIn e no GitHub ou peça o CV por e-mail.",
       "linkedin": "Ver LinkedIn",
+      "github": "Ver GitHub",
       "request": "Solicitar CV por e-mail",
       "requestSubject": "Currículo JFDEV",
       "badgeTitle": "Perfil no LinkedIn",
-      "badgeLoading": "Carregando o perfil do LinkedIn…",
+      "badgeName": "José Fontana",
+      "badgeRole": "Senior Software Engineer",
       "badgeFallback": "Abrir o perfil completo no LinkedIn"
     },
     "cta": {

@@ -171,6 +171,12 @@ const { href: contactHref } = usePrimaryContact()
               >
                 {{ $t('engineering.cv.linkedin') }}
               </UiArrowLink>
+              <UiArrowLink
+                :to="CONTACT.githubUrl"
+                new-tab
+              >
+                {{ $t('engineering.cv.github') }}
+              </UiArrowLink>
               <UiArrowLink :to="cvRequestHref">
                 {{ $t('engineering.cv.request') }}
               </UiArrowLink>

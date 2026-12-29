@@ -5,6 +5,7 @@ export const CONTACT = {
   whatsappDisplay: '(41) 99673-0987',
   linkedinUrl: 'https://www.linkedin.com/in/josewfontana/',
   linkedinVanity: 'josewfontana',
+  githubUrl: 'https://github.com/josewfontana',
 } as const
 
 export function whatsappUrl(message: string): string {
