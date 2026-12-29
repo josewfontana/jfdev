@@ -9,7 +9,7 @@ const { data: project } = await useAsyncData(
   { watch: [locale] },
 )
 
-if (!project.value) {
+if (!project.value || project.value.draft) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 

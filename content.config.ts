@@ -16,6 +16,8 @@ const projectSchema = z.object({
   repo: z.url().optional(),
   url: z.url().optional(),
   featured: z.boolean().default(false),
+  /** Hidden from listings, the case page, and prerender until the owner re-enables it. */
+  draft: z.boolean().default(false),
   cover: z.string().optional(),
   coverAlt: z.string().optional(),
   // Card (projects list)

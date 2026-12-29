@@ -64,6 +64,8 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ['/', '/en'],
+      // TODO: re-enable JFDev Video Studio when layout is ready
+      ignore: ['/projects/jfdev-video-studio', '/en/projects/jfdev-video-studio'],
       failOnError: true,
     },
   },

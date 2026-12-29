@@ -22,6 +22,7 @@ useSeoMeta({
 const { data: projects } = await useAsyncData(
   () => `projects-${locale.value}`,
   () => queryCollection(collection.value)
+    .where('draft', '=', false)
     .order('date', 'DESC')
     .select('path', 'title', 'description', 'category', 'tag', 'stack', 'cover', 'coverAlt', 'imageSlot')
     .all(),

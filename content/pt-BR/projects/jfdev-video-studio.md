@@ -4,6 +4,8 @@ description: App local para videoaulas com narração por IA, personagens 2D com
 date: 2026-01-01
 stack: [FastAPI, SQLite, React, TypeScript, Remotion, FFmpeg, Montreal Forced Aligner]
 featured: true
+# TODO: re-enable JFDev Video Studio when layout is ready
+draft: true
 category: product
 tag: Produto próprio / App local
 symbol: VF.

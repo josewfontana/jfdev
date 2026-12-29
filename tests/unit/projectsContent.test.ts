@@ -18,4 +18,13 @@ describe('project case studies', () => {
       }
     }
   })
+
+  it('keeps JFDev Video Studio as a draft in both locales', () => {
+    for (const locale of LOCALES) {
+      const file = join(import.meta.dirname, '../../content', locale, 'projects', 'jfdev-video-studio.md')
+      const source = readFileSync(file, 'utf8')
+      expect(source).toContain('draft: true')
+      expect(source).toContain('TODO: re-enable JFDev Video Studio when layout is ready')
+    }
+  })
 })

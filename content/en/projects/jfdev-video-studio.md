@@ -4,6 +4,8 @@ description: Local app for AI-narrated video lessons, with 2D lip-synced charact
 date: 2026-01-01
 stack: [FastAPI, SQLite, React, TypeScript, Remotion, FFmpeg, Montreal Forced Aligner]
 featured: true
+# TODO: re-enable JFDev Video Studio when layout is ready
+draft: true
 category: product
 tag: Own product / Local app
 symbol: VF.
