@@ -24,9 +24,9 @@ const hasMedia = computed(() => mediaSrc.value.length > 0)
       v-if="hasMedia"
       :src="mediaSrc"
       :alt="alt"
-      width="1200"
-      height="750"
-      class="size-full object-cover"
+      width="1152"
+      height="864"
+      class="size-full object-cover object-[center_20%]"
       loading="lazy"
     />
     <div
