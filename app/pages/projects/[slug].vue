@@ -76,7 +76,7 @@ const decisions = computed(() => project.value?.decisions ?? [])
           :src="project.cover ?? ''"
           :alt="project.coverAlt || project.title"
           :slot-path="project.imageSlot"
-          class="relative z-10 mx-6 w-[calc(100%-3rem)]"
+          class="relative z-10 mx-6 aspect-video w-[calc(100%-3rem)]"
         />
       </template>
     </PageSubhero>

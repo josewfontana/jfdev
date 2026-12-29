@@ -24,15 +24,15 @@ const hasMedia = computed(() => mediaSrc.value.length > 0)
       v-if="hasMedia"
       :src="mediaSrc"
       :alt="alt"
-      width="1152"
-      height="864"
+      :width="kind === 'photo' ? 1152 : 1600"
+      :height="kind === 'photo' ? 864 : 900"
       class="size-full object-cover"
       :class="kind === 'photo' ? 'object-[center_20%]' : 'object-center'"
       loading="lazy"
     />
     <div
       v-else
-      class="flex size-full min-h-56 flex-col items-center justify-center gap-3 border border-dashed border-white/50 bg-brand-charcoal px-6 py-8 text-center text-brand-ivory"
+      class="flex size-full min-h-full flex-col items-center justify-center gap-3 border border-dashed border-white/50 bg-brand-charcoal px-6 py-8 text-center text-brand-ivory"
     >
       <p class="text-eyebrow font-bold tracking-[0.16em] uppercase">
         {{ kind === 'photo' ? $t('media.photoSlotLabel') : $t('media.imageSlotLabel') }}

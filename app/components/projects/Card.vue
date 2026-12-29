@@ -21,7 +21,7 @@ const { to, tag, title, text, stack, linkLabel, cover = '', coverAlt = '', image
       :src="cover"
       :alt="coverAlt || title"
       :slot-path="imageSlot"
-      class="h-56"
+      class="aspect-video w-full"
     />
     <div class="flex flex-1 flex-col p-7 md:p-8">
       <p class="text-eyebrow font-bold text-primary uppercase">
