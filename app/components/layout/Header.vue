@@ -88,7 +88,7 @@ onMounted(() => {
               custom
             >
               <a
-                :href="href"
+                :href="href ?? undefined"
                 :aria-current="isExactActive && !item.to.includes('#') ? 'page' : undefined"
                 class="text-xs font-semibold tracking-wide text-foreground transition-colors hover:text-primary aria-[current=page]:text-primary"
                 @click="navigate"
