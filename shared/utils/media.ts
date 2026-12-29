@@ -3,7 +3,7 @@
  * Project covers live in each case study's frontmatter (`cover` + `imageSlot`).
  */
 export const FOUNDER_PHOTO = {
-  src: '',
+  src: '/images/founder/jose-fontana.jpg',
   /** Path under `public/` where the portrait should be saved. */
   slotPath: '/images/founder/jose-fontana.jpg',
 } as const
